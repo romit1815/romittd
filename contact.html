@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - ThreadsSave</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://threadsgrab.com/contact.html" />
+    <meta property="og:title" content="Contact Us - ThreadsSave" />
+    <meta property="og:description" content="Download Threads videos and images fast with ThreadsGrab." />
+    <meta property="og:image" content="https://threadsgrab.com/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ThreadsGrab" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./romit.css">
+</head>
+<body class="bg-black text-white font-sans">
+    <nav class="relative bg-black border-b border-white/10 py-4 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 flex justify-center items-center">
+            <a href="./index.html" class="text-2xl font-bold tracking-tighter text-white">Threadsgrab</a>
+        </div>
+    </nav>
+
+    <main class="max-w-xl mx-auto px-4 py-16">
+        <h1 class="text-4xl font-bold mb-8 text-center text-white">Contact Us</h1>
+        <p class="text-center text-slate-300 mb-12">Have questions or feedback? We'd love to hear from you.</p>
+        
+        <form action="https://formsubmit.co/romitkryadav@gmail.com" method="POST" class="bg-black/90 p-8 rounded-2xl shadow-2xl border border-white/20">
+            <input type="hidden" name="_next" value="thank.html">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="box">
+            <div class="mb-6">
+                <label class="block text-sm font-bold mb-2 text-white">Name</label>
+                <input name="name" type="text" required class="w-full px-4 py-3 rounded-xl border border-white/20 bg-black text-white focus:ring-2 focus:ring-white outline-none shadow-2xl" placeholder="Your Name">
+            </div>
+            <div class="mb-6">
+                <label class="block text-sm font-bold mb-2 text-white">Email</label>
+                <input name="email" type="email" required class="w-full px-4 py-3 rounded-xl border border-white/20 bg-black text-white focus:ring-2 focus:ring-white outline-none shadow-2xl" placeholder="your@email.com">
+            </div>
+            <div class="mb-6">
+                <label class="block text-sm font-bold mb-2 text-white">Message</label>
+                <textarea name="message" required class="w-full px-4 py-3 rounded-xl border border-white/20 bg-black text-white focus:ring-2 focus:ring-white outline-none h-32 shadow-2xl" placeholder="How can we help?"></textarea>
+            </div>
+            <button id="contactSendBtn" type="submit" class="w-full bg-black text-white py-4 rounded-xl font-bold hover:bg-white/10 transition-all border border-white/20 shadow-lg">Send Message</button>
+        </form>
+    </main>
+
+    <footer class="bg-[#000] text-white py-12 px-4">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-4 gap-8">
+            <div class="col-span-2">
+                <h3 class="text-white text-xl font-bold mb-4">ThreadsGrab</h3>
+                <p class="text-sm text-white">The fastest way to download videos and images from Threads. We are not affiliated with Meta or Threads.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4">Quick Links</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="/about.html" class="hover:text-white">About Us</a></li>
+                    <li><a href="/contact.html" class="hover:text-white">Contact</a></li>
+                    <li><a href="/privacy-policy.html" class="hover:text-white">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4">Tools</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="/threads-video-downloader.html" class="hover:text-white">Video Downloader</a></li>
+                    <li><a href="/threads-image-downloader.html" class="hover:text-white">Image Downloader</a></li>
+                    <li><a href="/threads-dp-downloader.html" class="hover:text-white">DP Downloader</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-12 pt-8 border-t border-white/20 text-center text-xs">
+            &copy; 2026 Threadsgrab. All rights reserved.
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.querySelector('form');
+            const sendBtn = document.getElementById('contactSendBtn');
+
+            form.addEventListener('submit', async (event) => {
+                event.preventDefault();
+
+                if (sendBtn) {
+                    sendBtn.classList.add('btn-animate');
+                    sendBtn.textContent = 'Sending...';
+                }
+
+                const url = form.action;
+                const data = new FormData(form);
+
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        mode: 'cors',
+                        body: data
+                    });
+
+                    setTimeout(() => {
+                        window.location.href = './thank.html';
+                    }, 600);
+                } catch (error) {
+                    console.warn('Submission error, proceeding to thank page', error);
+                    setTimeout(() => {
+                        window.location.href = './thanks.html';
+                    }, 600);
+                }
+            });
+        });
+    </script>
+    <script src="./vi.js"></script>
+</body>
+</html>
